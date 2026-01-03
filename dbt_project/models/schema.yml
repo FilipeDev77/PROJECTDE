@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_weather
+    description: Staging layer - données météo brutes depuis Parquet
+    columns:
+      - name: date
+        description: Date de la mesure
+      - name: ville
+        description: Ville où la mesure a été effectuée
+      - name: temp_C
+        description: Température en degrés Celsius
+      - name: humidite_pct
+        description: Humidité en pourcentage
+      - name: vent_kmh
+        description: Vitesse du vent en km/h
+      - name: precip_mm
+        description: Précipitations en millimètres
+
+  - name: weather_daily
+    description: Mart - Données météo agrégées par jour et ville
+    columns:
+      - name: date
+        description: Date
+      - name: ville
+        description: Ville
+      - name: temp_moy_C
+        description: Température moyenne du jour en °C
+      - name: humidite_moy_pct
+        description: Humidité moyenne du jour en %
+      - name: vent_moy_kmh
+        description: Vitesse moyenne du vent en km/h
+      - name: precip_tot_mm
+        description: Précipitations totales du jour en mm
+      - name: nb_mesures
+        description: Nombre de mesures du jour
+
+  - name: weather_monthly
+    description: Mart - Statistiques météo mensuelles par ville
+    columns:
+      - name: ville
+        description: Ville
+      - name: mois
+        description: Année-mois au format YYYY-MM
+      - name: temp_moy_mensuelle_C
+        description: Température moyenne du mois
+      - name: temp_min_C
+        description: Température minimale du mois
+      - name: temp_max_C
+        description: Température maximale du mois
+      - name: humidite_moy_pct
+        description: Humidité moyenne du mois
+      - name: precip_mois_mm
+        description: Précipitations totales du mois
+      - name: nb_jours
+        description: Nombre de jours avec données
